@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import PageLayout from '../components/PageLayout';
 import SpreadsheetTaskbar from '../components/SpreadsheetTaskbar';
+import { Amendments, AmendmentMark, AMENDMENT_TEXT } from '../components/Amendments';
 
 const ExchangePage: React.FC = () => {
   const navigate = useNavigate();
@@ -16,7 +17,7 @@ const ExchangePage: React.FC = () => {
         toggleDarkMode={() => setIsDarkMode(!isDarkMode)}
         isDarkMode={isDarkMode}
       />
-      <PageLayout title="/exchange - Trade Dividend-Bearing Shares">
+      <PageLayout title={<>/exchange - <del>Trade Dividend-Bearing Shares</del> <AmendmentMark n={1} /> <AmendmentMark n={3} /></>}>
       <div className="exchange-page">
         <style>{`
           .exchange-page {
@@ -369,11 +370,13 @@ const ExchangePage: React.FC = () => {
           }
         `}</style>
 
+        <Amendments items={[AMENDMENT_TEXT.noDividends, AMENDMENT_TEXT.noOffer, AMENDMENT_TEXT.noTrading]} />
+
         <div className="hero-exchange">
-          <h1>/exchange - Trade Dividend Shares</h1>
+          <h1>/exchange - <del>Trade Dividend Shares</del> <AmendmentMark n={1} /> <AmendmentMark n={3} /></h1>
           <p className="subtitle">
-            Trade tokenized spreadsheet shares and $bSheets platform tokens. 
-            Earn dividends from every transaction across the entire Bitcoin Spreadsheets ecosystem.
+            <del>Trade tokenized spreadsheet shares and $bSheets platform tokens. 
+            Earn dividends from every transaction across the entire Bitcoin Spreadsheets ecosystem.</del> <AmendmentMark n={1} /> <AmendmentMark n={3} />
           </p>
         </div>
 
@@ -381,19 +384,19 @@ const ExchangePage: React.FC = () => {
           <div className="feature-card">
             <span className="feature-icon">💹</span>
             <h3>Real-Time Trading</h3>
-            <p>Trade spreadsheet tokens and $bSheets with instant settlement on Bitcoin blockchain.</p>
+            <p><del>Trade spreadsheet tokens and $bSheets with instant settlement on Bitcoin blockchain.</del> <AmendmentMark n={3} /></p>
           </div>
 
           <div className="feature-card">
             <span className="feature-icon">💰</span>
-            <h3>Dividend Payments</h3>
-            <p>Earn automatic dividends from platform fees, trading commissions, and spreadsheet revenues.</p>
+            <h3><del>Dividend Payments</del></h3>
+            <p><del>Earn automatic dividends from platform fees, trading commissions, and spreadsheet revenues.</del> <AmendmentMark n={1} /></p>
           </div>
 
           <div className="feature-card">
             <span className="feature-icon">📊</span>
             <h3>Advanced Analytics</h3>
-            <p>Track portfolio performance, dividend yields, and market trends with professional tools.</p>
+            <p>Track portfolio performance<del>, dividend yields,</del> <AmendmentMark n={1} /> and market trends with professional tools.</p>
           </div>
 
           <div className="feature-card">
@@ -406,7 +409,7 @@ const ExchangePage: React.FC = () => {
         <div className="trading-interface">
           <h3>Live Trading Dashboard</h3>
           <p style={{ textAlign: 'center', color: '#cccccc', marginBottom: '30px' }}>
-            Real-time prices and trading for all tokenized spreadsheets and $bSheets
+            <del>Real-time prices and trading for all tokenized spreadsheets and $bSheets</del> <AmendmentMark n={3} />
           </p>
           
           <table className="trading-table">
@@ -416,7 +419,7 @@ const ExchangePage: React.FC = () => {
                 <th>Price (₿)</th>
                 <th>24h Change</th>
                 <th>Volume</th>
-                <th>Dividend Yield</th>
+                <th><del>Dividend Yield</del> <AmendmentMark n={1} /></th>
                 <th>Actions</th>
               </tr>
             </thead>
@@ -426,11 +429,11 @@ const ExchangePage: React.FC = () => {
                 <td>0.00125</td>
                 <td className="price-change positive">+8.7%</td>
                 <td>₿15.4</td>
-                <td className="dividend-yield">15.2% APY</td>
+                <td className="dividend-yield"><del>15.2% APY</del></td>
                 <td>
                   <div className="trade-actions">
-                    <button className="trade-btn buy">Buy</button>
-                    <button className="trade-btn sell">Sell</button>
+                    <button className="trade-btn buy" disabled title="Not offered (Amendment 3, 8 Dec 2026)"><del>Buy</del> Not offered</button>
+                    <button className="trade-btn sell" disabled title="Not offered (Amendment 3, 8 Dec 2026)"><del>Sell</del></button>
                   </div>
                 </td>
               </tr>
@@ -439,11 +442,11 @@ const ExchangePage: React.FC = () => {
                 <td>0.00245</td>
                 <td className="price-change positive">+12.3%</td>
                 <td>₿2.14</td>
-                <td className="dividend-yield">8.5% APY</td>
+                <td className="dividend-yield"><del>8.5% APY</del></td>
                 <td>
                   <div className="trade-actions">
-                    <button className="trade-btn buy">Buy</button>
-                    <button className="trade-btn sell">Sell</button>
+                    <button className="trade-btn buy" disabled title="Not offered (Amendment 3, 8 Dec 2026)"><del>Buy</del> Not offered</button>
+                    <button className="trade-btn sell" disabled title="Not offered (Amendment 3, 8 Dec 2026)"><del>Sell</del></button>
                   </div>
                 </td>
               </tr>
@@ -452,11 +455,11 @@ const ExchangePage: React.FC = () => {
                 <td>0.00089</td>
                 <td className="price-change negative">-3.2%</td>
                 <td>₿0.83</td>
-                <td className="dividend-yield">12.1% APY</td>
+                <td className="dividend-yield"><del>12.1% APY</del></td>
                 <td>
                   <div className="trade-actions">
-                    <button className="trade-btn buy">Buy</button>
-                    <button className="trade-btn sell">Sell</button>
+                    <button className="trade-btn buy" disabled title="Not offered (Amendment 3, 8 Dec 2026)"><del>Buy</del> Not offered</button>
+                    <button className="trade-btn sell" disabled title="Not offered (Amendment 3, 8 Dec 2026)"><del>Sell</del></button>
                   </div>
                 </td>
               </tr>
@@ -465,11 +468,11 @@ const ExchangePage: React.FC = () => {
                 <td>0.00312</td>
                 <td className="price-change positive">+15.6%</td>
                 <td>₿3.67</td>
-                <td className="dividend-yield">11.8% APY</td>
+                <td className="dividend-yield"><del>11.8% APY</del></td>
                 <td>
                   <div className="trade-actions">
-                    <button className="trade-btn buy">Buy</button>
-                    <button className="trade-btn sell">Sell</button>
+                    <button className="trade-btn buy" disabled title="Not offered (Amendment 3, 8 Dec 2026)"><del>Buy</del> Not offered</button>
+                    <button className="trade-btn sell" disabled title="Not offered (Amendment 3, 8 Dec 2026)"><del>Sell</del></button>
                   </div>
                 </td>
               </tr>
@@ -478,6 +481,8 @@ const ExchangePage: React.FC = () => {
         </div>
 
         <div className="platform-fees">
+          <p style={{ textAlign: 'center' }}>This section is struck through. <AmendmentMark n={1} /></p>
+          <del style={{ display: 'block' }}>
           <h2 style={{ color: '#2196f3', textAlign: 'center', marginBottom: '20px' }}>
             Platform Revenue Distribution
           </h2>
@@ -540,19 +545,20 @@ const ExchangePage: React.FC = () => {
               the higher the dividends.
             </p>
           </div>
+          </del>
         </div>
 
         <div className="cta-section">
-          <h2>Start Trading & Earning Dividends</h2>
+          <h2><del>Start Trading &amp; Earning Dividends</del> <AmendmentMark n={1} /> <AmendmentMark n={3} /></h2>
           <p style={{ marginBottom: '30px', color: '#cccccc' }}>
-            Join the Bitcoin Spreadsheets exchange ecosystem. Trade tokens, earn dividends, 
-            and participate in the future of data ownership.
+            <del>Join the Bitcoin Spreadsheets exchange ecosystem. Trade tokens, earn dividends, 
+            and participate in the future of data ownership.</del> <AmendmentMark n={1} /> <AmendmentMark n={3} />
           </p>
           <button 
             className="cta-button"
             onClick={() => navigate('/')}
           >
-            Start Trading
+            <del>Start Trading</del> <AmendmentMark n={3} />
           </button>
           <button 
             className="cta-button secondary"

@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import SpreadsheetExchangeSidebar from './SpreadsheetExchangeSidebar';
 import '../pages/ExchangePage.css';
+import { Amendments, AmendmentMark, AMENDMENT_TEXT } from './Amendments';
 
 interface SpreadsheetListing {
   id: string;
@@ -787,6 +788,7 @@ const SpreadsheetExchangeView: React.FC<SpreadsheetExchangeViewProps> = ({
                       borderRadius: '12px',
                       marginBottom: '20px'
                     }}>
+                      <Amendments items={[AMENDMENT_TEXT.noDividends]} />
                       <h3 style={{ margin: '0 0 16px 0', color: isDarkMode ? '#e0e0e0' : '#333' }}>Market Data</h3>
                       <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
                         <div style={{ display: 'flex', justifyContent: 'space-between' }}>
@@ -815,8 +817,8 @@ const SpreadsheetExchangeView: React.FC<SpreadsheetExchangeViewProps> = ({
                           <span style={{ fontWeight: 'bold', color: '#4caf50' }}>{selectedListing.revenue} BSV</span>
                         </div>
                         <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                          <span style={{ color: isDarkMode ? '#999' : '#666' }}>Dividend/Share</span>
-                          <span style={{ fontWeight: 'bold' }}>{selectedListing.dividendPerShare} BSV</span>
+                          <span style={{ color: isDarkMode ? '#999' : '#666' }}><del>Dividend/Share</del> <AmendmentMark n={1} /></span>
+                          <span style={{ fontWeight: 'bold' }}><del>{selectedListing.dividendPerShare} BSV</del></span>
                         </div>
                       </div>
                     </div>

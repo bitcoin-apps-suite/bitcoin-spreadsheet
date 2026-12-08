@@ -2,6 +2,7 @@ import React from 'react';
 import './TokenPage.css';
 import SpreadsheetTaskbar from '../components/SpreadsheetTaskbar';
 import PageLayout from '../components/PageLayout';
+import { Amendments, AmendmentMark, AMENDMENT_TEXT } from '../components/Amendments';
 
 const TokenPage: React.FC = () => {
   return (
@@ -17,6 +18,7 @@ const TokenPage: React.FC = () => {
         className="token-layout"
       >
         <div className="token-container">
+          <Amendments items={[AMENDMENT_TEXT.noDividends, AMENDMENT_TEXT.noOffer, AMENDMENT_TEXT.noTrading]} />
 
         {/* Philosophy Section */}
         <section className="philosophy-section">
@@ -59,11 +61,11 @@ const TokenPage: React.FC = () => {
                 who contribute meaningful code that gets merged into production
               </li>
               <li>
-                <strong>Revenue Sharing:</strong> The Bitcoin Software Company intends to distribute 
-                dividends to token holders from subscription revenues and spreadsheet exchange fees
+                <del><strong>Revenue Sharing:</strong> The Bitcoin Software Company intends to distribute 
+                dividends to token holders from subscription revenues and spreadsheet exchange fees</del> <AmendmentMark n={1} />
               </li>
               <li>
-                <strong>Contribution = Ownership:</strong> Build value, receive tokens, share in success
+                <del><strong>Contribution = Ownership:</strong> Build value, receive tokens, share in success</del> <AmendmentMark n={1} />
               </li>
               <li>
                 <strong>Transparent Allocation:</strong> All token grants are recorded on-chain via BSV
@@ -87,8 +89,8 @@ const TokenPage: React.FC = () => {
                 capital raising. $bSheets tokens are rewards for contribution, not investment instruments
               </li>
               <li>
-                <strong>Future Equity:</strong> The Bitcoin Software Company may incorporate and offer 
-                regulated equity shares separately from the token system
+                <del><strong>Future Equity:</strong> The Bitcoin Software Company may incorporate and offer 
+                regulated equity shares separately from the token system</del> <AmendmentMark n={2} />
               </li>
             </ul>
           </div>
@@ -155,7 +157,7 @@ const TokenPage: React.FC = () => {
                   <span className="arrow">→</span>
                 </div>
                 <div className="flow-item">
-                  <span>Dividends to $bSheets holders</span>
+                  <del><span>Dividends to $bSheets holders</span></del> <AmendmentMark n={1} />
                   <span className="arrow">→</span>
                 </div>
                 <div className="flow-item">
@@ -163,8 +165,8 @@ const TokenPage: React.FC = () => {
                 </div>
               </div>
               <p style={{textAlign: 'center', marginTop: '20px', fontSize: '14px', color: 'rgba(255, 255, 255, 0.6)'}}>
-                The Bitcoin Spreadsheet Exchange enables users to tokenize, sell shares, and trade their spreadsheets,
-                generating platform fees that contribute to the ecosystem's sustainability.
+                <del>The Bitcoin Spreadsheet Exchange enables users to tokenize, sell shares, and trade their spreadsheets,
+                generating platform fees that contribute to the ecosystem's sustainability.</del> <AmendmentMark n={1} />
               </p>
             </div>
           </div>
@@ -243,14 +245,14 @@ const TokenPage: React.FC = () => {
           <h2>Legal & Regulatory Notice</h2>
           <div className="legal-content">
             <p>
-              <strong>Revenue Sharing Model:</strong> The $bSheets token is designed to enable revenue 
+              <del><strong>Revenue Sharing Model:</strong> The $bSheets token is designed to enable revenue 
               sharing with contributors through dividend distributions. Token holders may receive dividends 
-              based on platform revenues from subscriptions and exchange fees.
+              based on platform revenues from subscriptions and exchange fees.</del> <AmendmentMark n={1} />
             </p>
             <p>
-              <strong>Trading & Liquidity:</strong> The $bSheets token is intended to be freely tradable 
+              <del><strong>Trading & Liquidity:</strong> The $bSheets token is intended to be freely tradable 
               on the Bitcoin Spreadsheet Exchange and associated platforms. We encourage an active secondary 
-              market to provide liquidity and price discovery for contributors' work.
+              market to provide liquidity and price discovery for contributors' work.</del> <AmendmentMark n={3} />
             </p>
             <p>
               <strong>Legal Compliance:</strong> The $bSheets token system operates within established 

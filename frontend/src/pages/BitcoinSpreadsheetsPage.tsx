@@ -4,23 +4,25 @@ import PageLayout from '../components/PageLayout';
 import './TokenPage.css'; // Use TokenPage styles for consistent formatting
 import '../styles/app-dark.css';
 import '../styles/mobile.css';
+import { Amendments, AmendmentMark, AMENDMENT_TEXT } from '../components/Amendments';
 
 const BitcoinSpreadsheetsPage: React.FC = () => {
   const navigate = useNavigate();
 
 
-  const protocols = [
+  const protocols: { name: string; description: React.ReactNode }[] = [
     { name: 'Ordinals', description: 'Inscribe data on satoshis' },
     { name: 'STAS', description: 'Native BSV tokens' },
     { name: 'Run', description: 'Smart contracts' },
     { name: '1Sat', description: 'One satoshi per token' },
-    { name: '$bSheets', description: 'Dividend-bearing shares' }
+    { name: '$bSheets', description: <><del>Dividend-bearing shares</del> <AmendmentMark n={1} /></> }
   ];
 
   return (
     <PageLayout title="Bitcoin Spreadsheets">
       <div className="token-page">
         <div className="token-container">
+        <Amendments items={[AMENDMENT_TEXT.noDividends, AMENDMENT_TEXT.noOffer, AMENDMENT_TEXT.noTrading, 'example success stories removed. They were illustrations, not real users.']} />
         {/* Hero Section */}
         <section className="hero-section">
           <div className="hero-content">
@@ -32,7 +34,7 @@ const BitcoinSpreadsheetsPage: React.FC = () => {
               Spreadsheets
             </h1>
             <p className="hero-description">
-              Save spreadsheets on the Bitcoin blockchain as NFTs. Track millions of shareholders in real-time.
+              Save spreadsheets on the Bitcoin blockchain as NFTs. <del>Track millions of shareholders in real-time.</del> <AmendmentMark n={2} />
             </p>
             <div className="hero-buttons">
               <button
@@ -62,7 +64,7 @@ const BitcoinSpreadsheetsPage: React.FC = () => {
               </div>
               <div className="point">
                 <h3>Native Tokenization</h3>
-                <p>Transform any spreadsheet into tradeable shares with built-in dividend distribution and marketplace integration.</p>
+                <p><del>Transform any spreadsheet into tradeable shares with built-in dividend distribution and marketplace integration.</del> <AmendmentMark n={1} /> <AmendmentMark n={3} /></p>
               </div>
               <div className="point">
                 <h3>Financial Primitives</h3>
@@ -87,7 +89,7 @@ const BitcoinSpreadsheetsPage: React.FC = () => {
               </div>
               <div className="point">
                 <h3>Tokenization Engine</h3>
-                <p>Convert spreadsheets, cells, and datasets into tradeable dividend-bearing shares with built-in fractional ownership and revenue distribution.</p>
+                <p><del>Convert spreadsheets, cells, and datasets into tradeable dividend-bearing shares with built-in fractional ownership and revenue distribution.</del> <AmendmentMark n={1} /> <AmendmentMark n={3} /></p>
               </div>
               <div className="point">
                 <h3>NFT Storage</h3>
@@ -105,7 +107,7 @@ const BitcoinSpreadsheetsPage: React.FC = () => {
               </div>
               <div className="point">
                 <h3>Economic Primitives</h3>
-                <p>Earn from your data with dynamic pricing models, subscription services, and automated dividend distribution systems.</p>
+                <p>Earn from your data with dynamic pricing models, subscription services<del>, and automated dividend distribution systems</del> <AmendmentMark n={1} />.</p>
               </div>
             </div>
           </div>
@@ -117,19 +119,19 @@ const BitcoinSpreadsheetsPage: React.FC = () => {
           <div className="model-card">
             <h3>$bSheets Token Model</h3>
             <p>
-              Bitcoin Spreadsheets operates as an independent business with its own
+              <del>Bitcoin Spreadsheets operates as an independent business with its own
               dividend-bearing shares ($bSheets). Every spreadsheet can be tokenized
-              into millions of tradeable shares with transparent on-chain ownership.
+              into millions of tradeable shares with transparent on-chain ownership.</del> <AmendmentMark n={1} /> <AmendmentMark n={2} />
             </p>
             <ul>
               <li>
                 <strong>Token Supply:</strong> 1,000,000,000 total $bSheets tokens with controlled distribution
               </li>
               <li>
-                <strong>Revenue Sharing:</strong> Dividend-bearing shares with transparent profit distribution
+                <del><strong>Revenue Sharing:</strong> Dividend-bearing shares with transparent profit distribution</del> <AmendmentMark n={1} />
               </li>
               <li>
-                <strong>Marketplace Integration:</strong> Trade spreadsheet ownership fractions seamlessly
+                <del><strong>Marketplace Integration:</strong> Trade spreadsheet ownership fractions seamlessly</del> <AmendmentMark n={3} />
               </li>
               <li>
                 <strong>On-Chain Governance:</strong> Token holders participate in platform development decisions
@@ -153,10 +155,10 @@ const BitcoinSpreadsheetsPage: React.FC = () => {
         <section className="token-model-section">
           <h2>Spreadsheet Marketplace</h2>
           <div className="model-card">
-            <h3>Trade Dataset Shares</h3>
+            <h3><del>Trade Dataset Shares</del></h3>
             <p>
-              Buy, sell, and trade shares in valuable datasets. Each spreadsheet operates
-              as its own micro-business with transparent revenue sharing.
+              <del>Buy, sell, and trade shares in valuable datasets. Each spreadsheet operates
+              as its own micro-business with transparent revenue sharing.</del> <AmendmentMark n={1} /> <AmendmentMark n={3} />
             </p>
             <div className="marketplace-preview">
               <div className="market-table">
@@ -165,28 +167,28 @@ const BitcoinSpreadsheetsPage: React.FC = () => {
                   <span>Price</span>
                   <span>24h Change</span>
                   <span>Volume</span>
-                  <span>Dividend Yield</span>
+                  <span><del>Dividend Yield</del> <AmendmentMark n={1} /></span>
                 </div>
                 <div className="table-row featured">
                   <span className="dataset-name">$bSheets_UKGDP2026_01</span>
                   <span className="price">₿0.00245</span>
                   <span className="change positive">+12.3%</span>
                   <span className="volume">₿2.1</span>
-                  <span className="dividend">8.5% APY</span>
+                  <span className="dividend"><del>8.5% APY</del></span>
                 </div>
                 <div className="table-row">
                   <span className="dataset-name">$bSheets_ENERGY_MARKETS_03</span>
                   <span className="price">₿0.00089</span>
                   <span className="change negative">-3.2%</span>
                   <span className="volume">₿0.8</span>
-                  <span className="dividend">12.1% APY</span>
+                  <span className="dividend"><del>12.1% APY</del></span>
                 </div>
                 <div className="table-row">
                   <span className="dataset-name">$bSheets_STARTUP_METRICS_12</span>
                   <span className="price">₿0.00156</span>
                   <span className="change positive">+7.8%</span>
                   <span className="volume">₿1.4</span>
-                  <span className="dividend">6.3% APY</span>
+                  <span className="dividend"><del>6.3% APY</del></span>
                 </div>
               </div>
             </div>
@@ -204,29 +206,10 @@ const BitcoinSpreadsheetsPage: React.FC = () => {
                 <strong>Storage:</strong> $0.000001 per cell - Permanent blockchain storage
               </li>
               <li>
-                <strong>Revenue Share:</strong> 80% to creators - Fair dividend distribution
+                <strong>Revenue Share:</strong> 80% to creators<del> - Fair dividend distribution</del> <AmendmentMark n={1} />
               </li>
               <li>
-                <strong>Trading:</strong> 0.1% trading fee - Low-cost marketplace
-              </li>
-            </ul>
-          </div>
-        </section>
-
-        {/* Testimonials */}
-        <section className="token-model-section">
-          <h2>Trusted by Innovators</h2>
-          <div className="model-card">
-            <h3>User Testimonials</h3>
-            <ul>
-              <li>
-                <strong>Sarah Chen, Financial Analyst:</strong> "Finally, a spreadsheet platform where I actually own my financial models. The tokenization feature is revolutionary."
-              </li>
-              <li>
-                <strong>Alex Rodriguez, Data Scientist:</strong> "Earning passive income from my datasets while maintaining full ownership? This changes everything for data creators."
-              </li>
-              <li>
-                <strong>Maria Johnson, Accounting Firm Owner:</strong> "The immutable audit trail gives our clients complete confidence in our financial reporting."
+                <del><strong>Trading:</strong> 0.1% trading fee - Low-cost marketplace</del> <AmendmentMark n={3} />
               </li>
             </ul>
           </div>

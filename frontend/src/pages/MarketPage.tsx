@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import PageLayout from '../components/PageLayout';
 import SpreadsheetTaskbar from '../components/SpreadsheetTaskbar';
+import { Amendments, AMENDMENT_TEXT } from '../components/Amendments';
 
 const MarketPage: React.FC = () => {
   const navigate = useNavigate();
@@ -867,38 +868,7 @@ const MarketPage: React.FC = () => {
         </div>
 
         <div className="success-stories">
-          <h2 style={{ color: '#4fc3f7', textAlign: 'center', marginBottom: '20px' }}>
-            Creator Success Stories
-          </h2>
-          
-          <div className="stories-grid">
-            <div className="story-card">
-              <p className="story-quote">
-                "My financial models now generate $2,400 monthly from 200+ subscribers. 
-                The automated payments and access control make it completely passive income."
-              </p>
-              <div className="story-author">Sarah Chen - Financial Analyst</div>
-              <div className="story-earnings">Monthly Earnings: $2,400</div>
-            </div>
-
-            <div className="story-card">
-              <p className="story-quote">
-                "I tokenized my energy market research and sold 40% of shares for $8,500. 
-                Now I earn dividends while keeping majority control of my work."
-              </p>
-              <div className="story-author">Dr. Michael Torres - Energy Economist</div>
-              <div className="story-earnings">Token Sale: $8,500</div>
-            </div>
-
-            <div className="story-card">
-              <p className="story-quote">
-                "Converting my startup metrics template into a subscription model 
-                generates $950 monthly. Best decision I made for my consulting business."
-              </p>
-              <div className="story-author">Lisa Park - Business Consultant</div>
-              <div className="story-earnings">Monthly Earnings: $950</div>
-            </div>
-          </div>
+          <Amendments items={[AMENDMENT_TEXT.noDividends, AMENDMENT_TEXT.noOffer, 'example success stories removed. They were illustrations, not real users.']} />
         </div>
 
         <div className="cta-section">

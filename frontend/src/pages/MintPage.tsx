@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import PageLayout from '../components/PageLayout';
 import SpreadsheetTaskbar from '../components/SpreadsheetTaskbar';
+import { Amendments, AmendmentMark, AMENDMENT_TEXT } from '../components/Amendments';
 
 const MintPage: React.FC = () => {
   const navigate = useNavigate();
@@ -430,11 +431,13 @@ const MintPage: React.FC = () => {
           }
         `}</style>
 
+        <Amendments items={[AMENDMENT_TEXT.noDividends, AMENDMENT_TEXT.noOffer, AMENDMENT_TEXT.noTrading]} />
+
         <div className="hero-mint">
           <h1>Tokenize Your Spreadsheets</h1>
           <p className="subtitle">
-            Transform saved spreadsheets into tradeable tokens with fractional ownership 
-            and automatic dividend distribution.
+            Transform saved spreadsheets into <del>tradeable</del> tokens<del> with fractional ownership 
+            and automatic dividend distribution</del> <AmendmentMark n={1} /> <AmendmentMark n={3} />.
           </p>
         </div>
 
@@ -451,21 +454,21 @@ const MintPage: React.FC = () => {
               <div className="step-number">2</div>
               <div className="process-content">
                 <h3>Set Parameters</h3>
-                <p>Define total shares (up to 1B), initial price, and revenue sharing model for token holders.</p>
+                <p><del>Define total shares (up to 1B), initial price, and revenue sharing model for token holders.</del> <AmendmentMark n={1} /></p>
               </div>
             </li>
             <li className="process-item">
               <div className="step-number">3</div>
               <div className="process-content">
                 <h3>Deploy Token</h3>
-                <p>Smart contract creates tradeable shares tied to your spreadsheet. You maintain control while enabling ownership.</p>
+                <p><del>Smart contract creates tradeable shares tied to your spreadsheet. You maintain control while enabling ownership.</del> <AmendmentMark n={2} /></p>
               </div>
             </li>
             <li className="process-item">
               <div className="step-number">4</div>
               <div className="process-content">
                 <h3>Earn Revenue</h3>
-                <p>Every access fee, subscription, and data usage automatically distributes dividends to token holders.</p>
+                <p><del>Every access fee, subscription, and data usage automatically distributes dividends to token holders.</del> <AmendmentMark n={1} /></p>
               </div>
             </li>
           </ol>
@@ -491,8 +494,8 @@ const MintPage: React.FC = () => {
               <span className="token-label">Share Holders</span>
             </div>
             <div className="token-detail">
-              <span className="token-value">8.5%</span>
-              <span className="token-label">Annual Yield</span>
+              <span className="token-value"><del>8.5%</del></span>
+              <span className="token-label"><del>Annual Yield</del> <AmendmentMark n={1} /></span>
             </div>
             <div className="token-detail">
               <span className="token-value">₿2.45</span>
@@ -513,20 +516,20 @@ const MintPage: React.FC = () => {
           <div className="options-grid">
             <div className="option-card">
               <span className="option-icon">💎</span>
-              <h4>Fractional Ownership</h4>
-              <p>Split spreadsheet into millions of tradeable shares. Investors buy fractions based on data value.</p>
+              <h4><del>Fractional Ownership</del></h4>
+              <p><del>Split spreadsheet into millions of tradeable shares. Investors buy fractions based on data value.</del> <AmendmentMark n={2} /></p>
             </div>
 
             <div className="option-card">
               <span className="option-icon">📊</span>
-              <h4>Revenue Sharing</h4>
-              <p>Automatic distribution of access fees and subscriptions to token holders based on ownership percentage.</p>
+              <h4><del>Revenue Sharing</del></h4>
+              <p><del>Automatic distribution of access fees and subscriptions to token holders based on ownership percentage.</del> <AmendmentMark n={1} /></p>
             </div>
 
             <div className="option-card">
               <span className="option-icon">🔄</span>
-              <h4>Dynamic Pricing</h4>
-              <p>Token value fluctuates based on spreadsheet popularity, accuracy, and subscriber growth.</p>
+              <h4><del>Dynamic Pricing</del></h4>
+              <p><del>Token value fluctuates based on spreadsheet popularity, accuracy, and subscriber growth.</del> <AmendmentMark n={2} /></p>
             </div>
 
             <div className="option-card">
@@ -537,14 +540,14 @@ const MintPage: React.FC = () => {
 
             <div className="option-card">
               <span className="option-icon">⚡</span>
-              <h4>Instant Liquidity</h4>
-              <p>Trade tokens on /exchange immediately. No lock-up periods or complex withdrawal processes.</p>
+              <h4><del>Instant Liquidity</del></h4>
+              <p><del>Trade tokens on /exchange immediately. No lock-up periods or complex withdrawal processes.</del> <AmendmentMark n={3} /></p>
             </div>
 
             <div className="option-card">
               <span className="option-icon">🎯</span>
-              <h4>Performance Incentives</h4>
-              <p>Higher accuracy and usage rates increase token value and dividend payouts to holders.</p>
+              <h4><del>Performance Incentives</del></h4>
+              <p><del>Higher accuracy and usage rates increase token value and dividend payouts to holders.</del> <AmendmentMark n={1} /> <AmendmentMark n={2} /></p>
             </div>
           </div>
         </div>
@@ -552,13 +555,13 @@ const MintPage: React.FC = () => {
         <div className="revenue-model">
           <h2 style={{ textAlign: 'center', marginBottom: '20px' }}>Revenue Distribution Model</h2>
           <p style={{ textAlign: 'center', marginBottom: '30px' }}>
-            Every transaction generates revenue shared between creators and token holders
+            <del>Every transaction generates revenue shared between creators and token holders</del> <AmendmentMark n={1} />
           </p>
           
           <div className="revenue-grid">
             <div className="revenue-item">
-              <span className="revenue-percentage">70%</span>
-              <span>Token Holders</span>
+              <span className="revenue-percentage"><del>70%</del></span>
+              <span><del>Token Holders</del> <AmendmentMark n={1} /></span>
             </div>
             <div className="revenue-item">
               <span className="revenue-percentage">20%</span>
@@ -597,8 +600,8 @@ const MintPage: React.FC = () => {
                   <span className="stat-value">2,847</span>
                 </div>
                 <div className="stat-item">
-                  <span className="stat-label">Yield:</span>
-                  <span className="stat-value">8.5% APY</span>
+                  <span className="stat-label"><del>Yield:</del></span>
+                  <span className="stat-value"><del>8.5% APY</del> <AmendmentMark n={1} /></span>
                 </div>
               </div>
             </div>
@@ -619,8 +622,8 @@ const MintPage: React.FC = () => {
                   <span className="stat-value">1,456</span>
                 </div>
                 <div className="stat-item">
-                  <span className="stat-label">Yield:</span>
-                  <span className="stat-value">12.1% APY</span>
+                  <span className="stat-label"><del>Yield:</del></span>
+                  <span className="stat-value"><del>12.1% APY</del> <AmendmentMark n={1} /></span>
                 </div>
               </div>
             </div>
@@ -641,8 +644,8 @@ const MintPage: React.FC = () => {
                   <span className="stat-value">3,912</span>
                 </div>
                 <div className="stat-item">
-                  <span className="stat-label">Yield:</span>
-                  <span className="stat-value">11.8% APY</span>
+                  <span className="stat-label"><del>Yield:</del></span>
+                  <span className="stat-value"><del>11.8% APY</del> <AmendmentMark n={1} /></span>
                 </div>
               </div>
             </div>

@@ -970,6 +970,9 @@ const EnhancedConnectionsModal: React.FC<EnhancedConnectionsModalProps> = ({
                     <div className="feature">✓ Advanced Import/Export</div>
                     <div className="feature">✓ QuickBooks Integration</div>
                     <div className="feature">✓ Revenue Share Tokenization</div>
+                    <div className="feature" style={{ fontSize: '0.75rem', opacity: 0.8, lineHeight: 1.4 }}>
+                      A tool for recording revenue-share arrangements you set up privately. bCorp doesn&apos;t offer, sell, arrange or advise on them; you&apos;re responsible for complying with the law that applies to you.
+                    </div>
                     <div className="feature">✓ Priority Support</div>
                   </div>
                   <button className="plan-button" onClick={() => handleSubscribe('pro')}>

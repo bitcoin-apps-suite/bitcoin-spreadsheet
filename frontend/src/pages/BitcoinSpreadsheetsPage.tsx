@@ -22,7 +22,7 @@ const BitcoinSpreadsheetsPage: React.FC = () => {
     <PageLayout title="Bitcoin Spreadsheets">
       <div className="token-page">
         <div className="token-container">
-        <Amendments items={[AMENDMENT_TEXT.noDividends, AMENDMENT_TEXT.noOffer, AMENDMENT_TEXT.noTrading]} />
+        <Amendments items={[AMENDMENT_TEXT.noDividends, AMENDMENT_TEXT.noOffer, AMENDMENT_TEXT.noTrading, 'example success stories removed. They were illustrations, not real users.']} />
         {/* Hero Section */}
         <section className="hero-section">
           <div className="hero-content">
@@ -210,25 +210,6 @@ const BitcoinSpreadsheetsPage: React.FC = () => {
               </li>
               <li>
                 <del><strong>Trading:</strong> 0.1% trading fee - Low-cost marketplace</del> <AmendmentMark n={3} />
-              </li>
-            </ul>
-          </div>
-        </section>
-
-        {/* Testimonials */}
-        <section className="token-model-section">
-          <h2>Trusted by Innovators</h2>
-          <div className="model-card">
-            <h3>User Testimonials</h3>
-            <ul>
-              <li>
-                <strong>Sarah Chen, Financial Analyst:</strong> "Finally, a spreadsheet platform where I actually own my financial models. The tokenization feature is revolutionary."
-              </li>
-              <li>
-                <strong>Alex Rodriguez, Data Scientist:</strong> "Earning passive income from my datasets while maintaining full ownership? This changes everything for data creators."
-              </li>
-              <li>
-                <strong>Maria Johnson, Accounting Firm Owner:</strong> "The immutable audit trail gives our clients complete confidence in our financial reporting."
               </li>
             </ul>
           </div>

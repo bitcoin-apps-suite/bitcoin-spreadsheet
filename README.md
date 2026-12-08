@@ -4,6 +4,7 @@
 > **Amendments**
 >
 > 1. Amendment 1, 8 Dec 2026: a draft securities prospectus / private placement memorandum previously stored here has been withdrawn. It isn't an offer and mustn't be relied on. The Bitcoin Corporation Ltd makes no public offer of shares, tokens or other securities.
+> 2. Amendment 2, 8 Dec 2026: unused code containing old offer wording removed.
 
 > **Auto-deployment webhook configured ✅**
 

@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import './DocsPage.css';
 import SpreadsheetTaskbar from '../components/SpreadsheetTaskbar';
 import PageLayout from '../components/PageLayout';
+import { Amendments, AmendmentMark, AMENDMENT_TEXT } from '../components/Amendments';
 
 const DocsPage: React.FC = () => {
   const [activeTab, setActiveTab] = useState('overview');
@@ -182,11 +183,12 @@ const DocsPage: React.FC = () => {
                 <li><strong>Documentation (500-1,500 BSHEETS)</strong>: Technical docs, user guides, code comments</li>
               </ul>
 
+              <Amendments items={[AMENDMENT_TEXT.noDividends]} />
               <h4>Token Utility & Use Cases:</h4>
               <ul>
                 <li><strong>Governance Rights</strong>: Vote on protocol changes and feature prioritization</li>
                 <li><strong>Premium Features</strong>: Access advanced spreadsheet functions and templates</li>
-                <li><strong>Revenue Sharing</strong>: Earn dividends from platform revenue based on token holdings</li>
+                <li><del><strong>Revenue Sharing</strong>: Earn dividends from platform revenue based on token holdings</del> <AmendmentMark n={1} /></li>
                 <li><strong>Marketplace Currency</strong>: Buy/sell spreadsheet templates and formulas in our marketplace</li>
                 <li><strong>Staking Rewards</strong>: Stake tokens to validate spreadsheet data and earn rewards</li>
                 <li><strong>API Credits</strong>: Pay for API usage and blockchain storage costs</li>

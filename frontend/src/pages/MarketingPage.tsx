@@ -1,6 +1,7 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import PageLayout from '../components/PageLayout';
+import { Amendments, AmendmentMark, AMENDMENT_TEXT } from '../components/Amendments';
 
 const MarketingPage: React.FC = () => {
   const navigate = useNavigate();
@@ -342,6 +343,8 @@ const MarketingPage: React.FC = () => {
           }
         `}</style>
 
+        <Amendments items={[AMENDMENT_TEXT.noDividends, AMENDMENT_TEXT.noOffer, AMENDMENT_TEXT.noTrading]} />
+
         <div className="hero-marketing">
           <h1>Why Put Spreadsheets On-Chain?</h1>
           <p className="subtitle">
@@ -368,8 +371,8 @@ const MarketingPage: React.FC = () => {
               <span className="value-icon">💰</span>
               <h3>Monetize Everything</h3>
               <p>
-                Every cell can generate revenue through subscriptions, one-time purchases, 
-                or dividend-bearing tokenization. Turn your expertise into a passive income stream.
+                Every cell can generate revenue through subscriptions<del>, one-time purchases, 
+                or dividend-bearing tokenization</del> <AmendmentMark n={1} />. Turn your expertise into a passive income stream.
               </p>
             </div>
 
@@ -404,8 +407,8 @@ const MarketingPage: React.FC = () => {
               <span className="value-icon">🚀</span>
               <h3>Dynamic Valuations</h3>
               <p>
-                Popular datasets appreciate in value as demand grows. Early investors 
-                in valuable data sources earn returns as usage increases.
+                <del>Popular datasets appreciate in value as demand grows. Early investors 
+                in valuable data sources earn returns as usage increases.</del> <AmendmentMark n={2} />
               </p>
             </div>
           </div>
@@ -418,9 +421,9 @@ const MarketingPage: React.FC = () => {
             <span className="bsheets-logo">📊</span>
             <h3>$bSheets: The Native Currency</h3>
             <p>
-              Bitcoin Spreadsheets operates as an independent business with its own 
+              <del>Bitcoin Spreadsheets operates as an independent business with its own 
               dividend-bearing shares. $bSheets holders receive a portion of all 
-              platform revenue from trading fees, subscriptions, and tokenization.
+              platform revenue from trading fees, subscriptions, and tokenization.</del> <AmendmentMark n={1} />
             </p>
           </div>
 
@@ -429,19 +432,19 @@ const MarketingPage: React.FC = () => {
             <div className="ecosystem-components">
               <div className="component">
                 <h4>📈 Marketplace</h4>
-                <p>Trade spreadsheet shares, datasets, and subscription rights</p>
+                <p><del>Trade spreadsheet shares, datasets, and subscription rights</del> <AmendmentMark n={3} /></p>
               </div>
               <div className="component">
                 <h4>🏭 Mint</h4>
-                <p>Tokenize spreadsheets into millions of tradeable shares</p>
+                <p><del>Tokenize spreadsheets into millions of tradeable shares</del> <AmendmentMark n={2} /></p>
               </div>
               <div className="component">
                 <h4>💱 Exchange</h4>
-                <p>Buy and sell $bSheets and dataset tokens with Bitcoin</p>
+                <p><del>Buy and sell $bSheets and dataset tokens with Bitcoin</del> <AmendmentMark n={3} /></p>
               </div>
               <div className="component">
                 <h4>💵 Staking</h4>
-                <p>Stake $bSheets to earn platform dividends and voting rights</p>
+                <p><del>Stake $bSheets to earn platform dividends and voting rights</del> <AmendmentMark n={1} /></p>
               </div>
             </div>
           </div>
@@ -455,17 +458,17 @@ const MarketingPage: React.FC = () => {
             <div className="flow-step">
               <div className="step-number">2</div>
               <h4>Tokenize</h4>
-              <p>Convert spreadsheet into up to 1M tradeable shares</p>
+              <p><del>Convert spreadsheet into up to 1M tradeable shares</del> <AmendmentMark n={2} /></p>
             </div>
             <div className="flow-step">
               <div className="step-number">3</div>
               <h4>List</h4>
-              <p>Offer shares on the marketplace with subscription model</p>
+              <p><del>Offer shares on the marketplace with subscription model</del> <AmendmentMark n={2} /></p>
             </div>
             <div className="flow-step">
               <div className="step-number">4</div>
               <h4>Earn</h4>
-              <p>Receive dividends as your data generates revenue</p>
+              <p><del>Receive dividends as your data generates revenue</del> <AmendmentMark n={1} /></p>
             </div>
           </div>
         </div>
@@ -473,8 +476,8 @@ const MarketingPage: React.FC = () => {
         <div className="marketplace-demo">
           <h2 className="section-header">Live Marketplace Example</h2>
           <p style={{ textAlign: 'center', marginBottom: '30px' }}>
-            Real-time trading data for tokenized spreadsheets. Each dataset operates 
-            as its own micro-business with transparent revenue sharing.
+            <del>Real-time trading data for tokenized spreadsheets. Each dataset operates 
+            as its own micro-business with transparent revenue sharing.</del> <AmendmentMark n={1} /> <AmendmentMark n={3} />
           </p>
 
           <table className="market-table">
@@ -485,7 +488,7 @@ const MarketingPage: React.FC = () => {
                 <th>24hr Change</th>
                 <th>Volume</th>
                 <th>Liquidity</th>
-                <th>Dividend Yield</th>
+                <th><del>Dividend Yield</del> <AmendmentMark n={1} /></th>
                 <th>Staking Period</th>
               </tr>
             </thead>
@@ -496,7 +499,7 @@ const MarketingPage: React.FC = () => {
                 <td className="change-positive">+12.3%</td>
                 <td>₿2.14</td>
                 <td>₿45.6</td>
-                <td className="dividend-yield">8.5% APY</td>
+                <td className="dividend-yield"><del>8.5% APY</del></td>
                 <td>30 days</td>
               </tr>
               <tr>
@@ -505,7 +508,7 @@ const MarketingPage: React.FC = () => {
                 <td className="change-negative">-3.2%</td>
                 <td>₿0.83</td>
                 <td>₿12.4</td>
-                <td className="dividend-yield">12.1% APY</td>
+                <td className="dividend-yield"><del>12.1% APY</del></td>
                 <td>7 days</td>
               </tr>
               <tr>
@@ -514,7 +517,7 @@ const MarketingPage: React.FC = () => {
                 <td className="change-positive">+7.8%</td>
                 <td>₿1.42</td>
                 <td>₿28.9</td>
-                <td className="dividend-yield">6.3% APY</td>
+                <td className="dividend-yield"><del>6.3% APY</del></td>
                 <td>90 days</td>
               </tr>
               <tr>
@@ -523,7 +526,7 @@ const MarketingPage: React.FC = () => {
                 <td className="change-positive">+15.6%</td>
                 <td>₿3.67</td>
                 <td>₿67.2</td>
-                <td className="dividend-yield">11.8% APY</td>
+                <td className="dividend-yield"><del>11.8% APY</del></td>
                 <td>60 days</td>
               </tr>
             </tbody>
@@ -565,9 +568,9 @@ const MarketingPage: React.FC = () => {
           </div>
 
           <p style={{ marginTop: '20px', fontStyle: 'italic', color: '#cccccc' }}>
-            As this dataset proves valuable for financial planning and investment decisions, 
+            <del>As this dataset proves valuable for financial planning and investment decisions, 
             demand increases, subscription prices rise, and token holders earn higher dividends. 
-            Poor-performing datasets naturally decrease in value, creating market efficiency.
+            Poor-performing datasets naturally decrease in value, creating market efficiency.</del> <AmendmentMark n={1} /> <AmendmentMark n={2} />
           </p>
         </div>
 

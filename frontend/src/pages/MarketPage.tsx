@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import PageLayout from '../components/PageLayout';
 import SpreadsheetTaskbar from '../components/SpreadsheetTaskbar';
+import { Amendments, AmendmentMark, AMENDMENT_TEXT } from '../components/Amendments';
 
 const MarketPage: React.FC = () => {
   const navigate = useNavigate();
@@ -867,6 +868,7 @@ const MarketPage: React.FC = () => {
         </div>
 
         <div className="success-stories">
+          <Amendments items={[AMENDMENT_TEXT.noDividends, AMENDMENT_TEXT.noOffer]} />
           <h2 style={{ color: '#4fc3f7', textAlign: 'center', marginBottom: '20px' }}>
             Creator Success Stories
           </h2>
@@ -883,11 +885,11 @@ const MarketPage: React.FC = () => {
 
             <div className="story-card">
               <p className="story-quote">
-                "I tokenized my energy market research and sold 40% of shares for $8,500. 
-                Now I earn dividends while keeping majority control of my work."
+                <del>"I tokenized my energy market research and sold 40% of shares for $8,500. 
+                Now I earn dividends while keeping majority control of my work."</del> <AmendmentMark n={1} /> <AmendmentMark n={2} />
               </p>
               <div className="story-author">Dr. Michael Torres - Energy Economist</div>
-              <div className="story-earnings">Token Sale: $8,500</div>
+              <div className="story-earnings"><del>Token Sale: $8,500</del></div>
             </div>
 
             <div className="story-card">

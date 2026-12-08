@@ -1,4 +1,5 @@
 import React from 'react';
+import { AmendmentMark } from './Amendments';
 
 interface SpreadsheetExchangeSidebarProps {
   activeCategory: string;
@@ -309,8 +310,8 @@ const SpreadsheetExchangeSidebar: React.FC<SpreadsheetExchangeSidebarProps> = ({
             fontSize: '13px',
             color: isDarkMode ? '#e0e0e0' : '#333'
           }}>
-            <span>Avg Dividend:</span>
-            <span style={{ fontWeight: 'bold', color: '#4caf50' }}>0.00012 BSV</span>
+            <span><del>Avg Dividend:</del> <AmendmentMark n={1} /></span>
+            <span style={{ fontWeight: 'bold', color: '#4caf50' }}><del>0.00012 BSV</del></span>
           </div>
         </div>
       </div>
